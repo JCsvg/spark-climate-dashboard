@@ -1,0 +1,17 @@
+# Dados brutos (arquivos grandes — não versionar)
+src/data/
+
+# Saídas geradas pelo notebook (regeneradas a cada execução)
+src/docs/
+src/pdf/
+
+# Checkpoints do Jupyter
+**/.ipynb_checkpoints/
+
+# Arquivos temporários Python
+__pycache__/
+*.py[cod]
+
+# Logs e caches Spark/Hadoop
+derby.log
+metastore_db/
