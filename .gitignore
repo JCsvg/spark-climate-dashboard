@@ -15,3 +15,5 @@ __pycache__/
 # Logs e caches Spark/Hadoop
 derby.log
 metastore_db/
+
+.context/

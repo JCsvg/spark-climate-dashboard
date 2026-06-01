@@ -36,7 +36,7 @@ src/data/
 
 ```bash
 cd docker
-docker compose up --build
+docker-compose up --build
 ```
 
 Aguarde até ver a mensagem de que o Spark Master está pronto (cerca de 1–2 min na primeira vez).
