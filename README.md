@@ -34,12 +34,22 @@ src/data/
 
 ### 3. Subir o cluster
 
+O `docker-compose.yml` define um único worker por padrão. Use `--scale` para escolher quantos workers subir:
+
 ```bash
 cd docker
-docker-compose up --build
+
+# 1 worker
+docker-compose up -d --build --scale spark-worker=1
+
+# 2 workers
+docker-compose up -d --build --scale spark-worker=2
+
+# 3 workers
+docker-compose up -d --build --scale spark-worker=3
 ```
 
-Aguarde até ver a mensagem de que o Spark Master está pronto (cerca de 1–2 min na primeira vez).
+Aguarde até o Spark Master estar pronto (cerca de 1–2 min na primeira vez). Acompanhe pelo Spark Master UI em **http://localhost:8085**.
 
 ### 4. Acessar o Jupyter Lab
 
@@ -60,6 +70,48 @@ src/pdf/     → Gráficos em PDF de cada pergunta
 
 ---
 
+## Gerenciar workers em tempo de execução
+
+É possível adicionar ou remover workers **enquanto o notebook está rodando**, para observar o comportamento do Spark sob variação do cluster.
+
+### Parar um worker durante a execução
+
+```bash
+# Reduz de N para N-1 workers (o Compose remove um deles)
+docker-compose up -d --scale spark-worker=1
+
+# Ou parar um container específico pelo nome
+docker stop docker-spark-worker-2
+```
+
+> O Spark detecta a perda do executor e redistribui as tarefas entre os workers restantes. A execução continua, possivelmente mais lenta.
+
+### Adicionar um worker durante a execução
+
+```bash
+# Aumenta o número de workers enquanto o cluster está ativo
+docker-compose up -d --scale spark-worker=3
+```
+
+> O novo worker se registra automaticamente no Master e começa a receber tarefas nas próximas stages.
+
+Use `docker ps` para ver os nomes exatos dos containers em execução.
+
+---
+
+## Executar sem cache (modo sem otimização)
+
+O notebook usa `.cache()` na célula de **ETL** para manter os DataFrames limpos em memória e evitar releituras do CSV a cada pergunta. Para desabilitar o cache e forçar releitura completa a cada query, comente as duas linhas ao final da célula **"Limpeza (ETL) e Função de Gravação em CSV"**:
+
+```python
+# df_temp_clean.cache()   ← comentar esta linha
+# df_co2_clean.cache()    ← comentar esta linha
+```
+
+> Sem cache, cada pergunta relê e processa o CSV bruto do zero, aumentando significativamente o tempo total de execução — útil para medir o impacto real do cache.
+
+---
+
 ## Interfaces disponíveis
 
 | Interface | URL |
@@ -67,8 +119,16 @@ src/pdf/     → Gráficos em PDF de cada pergunta
 | Jupyter Lab | http://localhost:8890 |
 | Spark Master UI | http://localhost:8085 |
 | Spark App UI | http://localhost:4040 |
-| Spark Worker 1 | http://localhost:8081 |
-| Spark Worker 2 | http://localhost:8082 |
+
+> As UIs individuais dos workers não são expostas pelo `docker-compose.yml`. Monitore os workers pelo Spark Master UI.
+
+---
+
+## Parar o cluster
+
+```bash
+docker-compose down
+```
 
 ---
 
@@ -78,7 +138,7 @@ src/pdf/     → Gráficos em PDF de cada pergunta
 spark-analise-climatica/
 ├── docker/
 │   ├── Dockerfile            # Imagem Python 3.12 + Java 17 + PySpark + Jupyter
-│   ├── docker-compose.yml    # 1 master + 2 workers + Jupyter Lab
+│   ├── docker-compose.yml    # 1 master + 1 worker (escale com --scale spark-worker=N)
 │   └── requirements.txt      # Dependências Python fixadas
 └── src/
     ├── data/                 # Datasets brutos (não versionados)
@@ -101,11 +161,3 @@ spark-analise-climatica/
 | Q6 | Correlação entre emissões de CO2 e temperatura global |
 | Q7 | Ranking de países com maior aceleração de aquecimento por década |
 | Q8 | Previsão de temperatura para São Paulo via regressão linear |
-
----
-
-## Parar o cluster
-
-```bash
-docker compose down
-```
