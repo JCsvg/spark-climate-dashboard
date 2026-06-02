@@ -3,7 +3,7 @@ version: '3.8'
 services:
   spark-master:
     build: .
-    image: docker_spark-worker # Substitua pelo nome exato da imagem que você estava usando
+    image: docker_spark-worker 
     container_name: spark-master
     command: >
       bash -c "$$SPARK_HOME/bin/spark-class org.apache.spark.deploy.master.Master --host 0.0.0.0 & jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.token='1234' --ServerApp.password=''"
@@ -17,29 +17,11 @@ services:
 
   spark-worker:
     build: .
-    image: docker_spark-worker # Deve ser a mesma imagem do master
-    container_name: spark-worker
-    command: bash -c "$$SPARK_HOME/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077"
-    environment:
-      - SPARK_WORKER_CORES=2  # Quantidade de núcleos (ajuste conforme seu PC)
-      - SPARK_WORKER_MEMORY=2g # Memória dedicada a este worker
-    ports:
-      - "8081:8081" # UI do Worker 1
-    volumes:
-      - ../src:/app/src
-    depends_on:
-      - spark-master
-
-  spark-worker-2:
-    build: .
-    image: docker_spark-worker # Deve ser a mesma imagem do master
-    container_name: spark-worker-2
+    image: docker_spark-worker 
     command: bash -c "$$SPARK_HOME/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077"
     environment:
       - SPARK_WORKER_CORES=2  # Quantidade de núcleos
       - SPARK_WORKER_MEMORY=2g # Memória dedicada a este worker
-    ports:
-      - "8082:8081" # UI do Worker 2 (Mapeado para 8082 para não dar conflito)
     volumes:
       - ../src:/app/src
     depends_on:

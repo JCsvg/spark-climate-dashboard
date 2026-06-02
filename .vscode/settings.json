@@ -1,0 +1,8 @@
+{
+  "files.exclude": {
+    "**/.context": true,
+    "**/others": true,
+    "**/src/.ipynb_checkpoints": true,
+    "**/obsidian":true
+  }
+}
