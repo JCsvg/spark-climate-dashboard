@@ -17,3 +17,5 @@ derby.log
 metastore_db/
 
 .context/
+node_modules/
+web/app.js

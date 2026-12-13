@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "tsc web/app.ts --strict --target es2022 --lib es2022,dom",
+    "start": "npm run build && python3 -m http.server 8080 --bind 127.0.0.1 -d web"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
