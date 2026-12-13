@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Clima e carbono</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+  <header>
+    <nav><strong>Clima e carbono</strong> Séries anuais</nav>
+  </header>
+  <main>
+    <h1>Temperatura e emissões de CO₂</h1>
+    <form>
+      <label>País<select id="country"></select></label>
+      <label>Comparar com<select id="other"></select></label>
+      <label>De<select id="start"></select></label>
+      <label>Até<select id="end"></select></label>
+      <button type="reset">Restaurar</button>
+    </form>
+    <p role="alert"></p>
+    <div id="legend"></div>
+    <article>
+      <div class="panel">
+        <h2>Temperatura média</h2>
+        <small>Média dos registros mensais das cidades (°C)</small
+        ><canvas aria-label="Temperatura por ano"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Emissões anuais</h2>
+        <small>Milhões de toneladas de CO₂</small
+        ><canvas aria-label="Emissões por ano"></canvas>
+      </div>
+    </article>
+    <div class="panel">
+      <h2>Dados por ano</h2>
+      <div class="scroll">
+        <table>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <footer>Berkeley Earth · Our World in Data · 1970 a 2012</footer>
+  </main>
+</html>

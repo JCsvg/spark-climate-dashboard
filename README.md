@@ -1,8 +1,20 @@
-# Análise Global de Mudanças Climáticas com Apache Spark
+# Clima e carbono
 
-Projeto de análise de dados climáticos (temperatura global e emissões de CO2) usando **Apache Spark** em cluster Docker com **Jupyter Lab**.
+O painel compara as séries anuais de temperatura e emissão de CO₂ de dois países. Selecione os países e o período para atualizar os gráficos e a tabela. Há 6.383 observações de 150 países entre 1970 e 2012.
 
----
+## Abrir o painel
+
+Com Node.js 22 e Python 3, execute `npm ci` e `npm start`. Abra [localhost:8080](http://localhost:8080). Os dados agregados estão em [web/dados.json](web/dados.json).
+
+## Como interpretar os gráficos
+
+A temperatura é a média aritmética dos registros mensais disponíveis nas cidades de cada país. Uma cidade com mais registros tem maior peso. As emissões anuais aparecem em milhões de toneladas de CO₂. Os intervalos sem observações ficam em branco nos gráficos.
+
+O [exportador](src/exportar_painel.py) reproduz o agrupamento anual da questão 6 do notebook usando a biblioteca padrão de Python. Usa anos completos até 2012, une as fontes por nome do país e ano e exige código ISO e emissões informadas. Para atualizar os dados do painel, coloque os dois CSVs em `src/data/` e rode `python3 src/exportar_painel.py`.
+
+Fontes [Berkeley Earth](https://www.kaggle.com/datasets/berkeleyearth/climate-change-earth-surface-temperature-data) e [Our World in Data](https://github.com/owid/co2-data).
+
+## Análise com Apache Spark e Jupyter
 
 ## Pré-requisitos
 
@@ -16,8 +28,8 @@ Projeto de análise de dados climáticos (temperatura global e emissões de CO2)
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/JCsvg/spark-analise-climatica.git
-cd spark-analise-climatica
+git clone https://github.com/JCsvg/spark-climate-dashboard.git
+cd spark-climate-dashboard
 ```
 
 ### 2. Adicionar os datasets
@@ -135,12 +147,13 @@ docker-compose down
 ## Estrutura do projeto
 
 ```
-spark-analise-climatica/
+spark-climate-dashboard/
 ├── docker/
 │   ├── Dockerfile            # Imagem Python 3.12 + Java 17 + PySpark + Jupyter
 │   ├── docker-compose.yml    # 1 master + 1 worker (escale com --scale spark-worker=N)
 │   └── requirements.txt      # Dependências Python fixadas
 └── src/
+    ├── exportar_painel.py
     ├── data/                 # Datasets brutos (não versionados)
     ├── docs/                 # CSVs gerados (não versionados)
     ├── pdf/                  # PDFs gerados (não versionados)

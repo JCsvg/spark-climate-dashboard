@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #eef4f4;
+  color: #14353d;
+  margin: 0;
+  font: 15px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  background: #103940;
+  color: #c0e5e4;
+}
+nav,
+main {
+  width: min(1160px, 94%);
+  margin: auto;
+}
+nav,
+#legend {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 62px;
+}
+strong {
+  font-size: 21px;
+  color: white;
+  border-left: 5px solid #4ce1be;
+  padding-left: 12px;
+}
+h1 {
+  font-size: 31px;
+  letter-spacing: -1px;
+  margin: 22px 0;
+}
+form,
+article {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+}
+small,
+footer {
+  color: #4d686f;
+  font-size: 14px;
+}
+select,
+button,
+.panel {
+  background: white;
+  border: 1px solid #cddfdf;
+  border-radius: 12px;
+  color: inherit;
+}
+select,
+button {
+  height: 43px;
+  font: 15px system-ui;
+  padding: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-width: 0;
+}
+button {
+  background: #103940;
+  color: white;
+}
+article {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+.panel {
+  padding: 20px 24px;
+}
+h2 {
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 245px;
+  margin-top: 15px;
+}
+p:empty {
+  display: none;
+}
+b {
+  padding-left: 10px;
+  border-left: 6px solid;
+}
+.scroll {
+  overflow: auto;
+  max-height: 290px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: right;
+}
+td,
+th {
+  padding: 10px;
+  border-bottom: 1px solid #dfebed;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: white;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+footer {
+  padding: 20px 0;
+}
+@media (max-width: 800px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+  article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    padding: 12px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  nav {
+    font-size: 13px;
+  }
+  strong {
+    font-size: 16px;
+  }
+}
