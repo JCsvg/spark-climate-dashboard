@@ -1,6 +1,25 @@
 # Clima e carbono
 
-O painel compara as séries anuais de temperatura e emissão de CO₂ de dois países. Selecione os países e o período para atualizar os gráficos e a tabela. Há 6.383 observações de 150 países entre 1970 e 2012.
+Projeto de Sistemas Distribuídos da UEL. O painel compara temperatura e emissões de CO₂ entre dois países. A análise reúne 6.383 observações de 150 países entre 1970 e 2012.
+
+![Séries históricas de temperatura e emissões de CO₂](imagens/readme/spark-clima-painel.webp)
+
+<details>
+<summary>Comparar Brasil e Canadá de 1990 a 2012</summary>
+
+![Comparar Brasil e Canadá de 1990 a 2012](imagens/readme/clima.webp)
+
+</details>
+
+## Ferramentas usadas
+
+| Ferramenta | Uso no projeto |
+| --- | --- |
+| Apache Spark e PySpark | Distribuição do processamento das séries históricas entre os workers. |
+| JupyterLab e Matplotlib | Execução das análises e visualização dos resultados no notebook. |
+| Python | Exportação das médias anuais e emissões para o painel. |
+| TypeScript, HTML e CSS | Seleção dos países e do período no navegador. |
+| Docker Compose | Configuração do cluster e do número de workers. |
 
 ## Abrir o painel
 
@@ -14,9 +33,7 @@ O [exportador](src/exportar_painel.py) reproduz o agrupamento anual da questão 
 
 Fontes [Berkeley Earth](https://www.kaggle.com/datasets/berkeleyearth/climate-change-earth-surface-temperature-data) e [Our World in Data](https://github.com/owid/co2-data).
 
-## Análise com Apache Spark e Jupyter
-
-## Pré-requisitos
+## Pré-requisitos para a análise com Spark e Jupyter
 
 - [Docker](https://docs.docker.com/get-docker/) instalado e rodando
 - [Docker Compose](https://docs.docker.com/compose/install/) (já vem no Docker Desktop)
@@ -120,7 +137,7 @@ O notebook usa `.cache()` na célula de **ETL** para manter os DataFrames limpos
 # df_co2_clean.cache()    ← comentar esta linha
 ```
 
-> Sem cache, cada pergunta relê e processa o CSV bruto do zero, aumentando significativamente o tempo total de execução — útil para medir o impacto real do cache.
+> Sem cache, cada pergunta relê e processa o CSV bruto do zero, aumentando significativamente o tempo total de execução. Isso é útil para medir o impacto real do cache.
 
 ---
 
