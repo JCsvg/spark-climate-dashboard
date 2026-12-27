@@ -4,22 +4,72 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>Clima e carbono</title>
+  <title>Spark: o trabalho no cluster</title>
+  <link rel="icon" href="data:," />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    document.documentElement.dataset.theme =
+      new URLSearchParams(location.search).get("t") ||
+      localStorage.getItem("clima:tema") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
   <script defer src="app.js"></script>
-  <header>
-    <nav><strong>Clima e carbono</strong> Séries anuais</nav>
-  </header>
+  <script type="module" src="cluster.js"></script>
   <main>
-    <h1>Temperatura e emissões de CO₂</h1>
-    <form>
+    <header>
+      <h1>Veja o cluster responder uma pergunta</h1>
+      <button id="tema">Claro / escuro</button>
+    </header>
+    <p class="intro">
+      Pergunta 6 do notebook: como a temperatura média e o CO₂ andaram juntos,
+      ano a ano, desde 1970? Escolha quantos workers e mande rodar.
+    </p>
+    <div class="barra">
+      Workers <button data-w="1">1</button><button data-w="2">2</button
+      ><button data-w="3">3</button><button data-w="4">4</button
+      ><button class="fogo" id="rodar">Rodar a consulta</button
+      ><span id="estado" aria-live="polite"></span>
+    </div>
+    <div class="fluxo">
+      <section class="col">
+        <h2>Arquivos de entrada</h2>
+        <div class="fonte">
+          <b id="n1">...</b>linhas de temperatura por cidade e mês
+        </div>
+        <div class="fonte">
+          <b id="n2">...</b>linhas de CO₂ por país e ano<small id="lco2"></small>
+        </div>
+      </section>
+      <section class="col">
+        <h2>Workers</h2>
+        <div id="ws"></div>
+      </section>
+      <section class="col">
+        <h2>Resultado no driver</h2>
+        <table>
+          <thead>
+            <tr><th>Ano</th><th>°C</th><th>Gt CO₂</th></tr>
+          </thead>
+          <tbody id="res"></tbody>
+        </table>
+      </section>
+    </div>
+    <pre id="cod"><span>temp = temperaturas.filter(col("Year").between(1970, 2012))</span><span>temp = temp.groupBy("Country", "Year").agg(avg("AverageTemperature").alias("AvgTemp"))</span><span>juntos = temp.join(co2, ["Country", "Year"], "inner")</span><span>juntos.groupBy("Year").agg(avg("AvgTemp"), sum("co2")).collect()</span></pre>
+    <p class="nota" id="nota"></p>
+
+    <h2 class="secao">Temperatura e emissões de CO₂</h2>
+    <form id="filtros">
       <label>País<select id="country"></select></label>
       <label>Comparar com<select id="other"></select></label>
       <label>De<select id="start"></select></label>
       <label>Até<select id="end"></select></label>
       <button type="reset">Restaurar</button>
     </form>
-    <p role="alert"></p>
+    <p role="alert" id="erro"></p>
     <div id="legend"></div>
     <article>
       <div class="panel">
@@ -36,7 +86,7 @@
     <div class="panel">
       <h2>Dados por ano</h2>
       <div class="scroll">
-        <table>
+        <table id="anos">
           <thead></thead>
           <tbody></tbody>
         </table>

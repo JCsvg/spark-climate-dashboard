@@ -3,7 +3,8 @@ type Series = Record<string, Point[]>;
 const [country, other, startYear, endYear] = Array.from(
   document.querySelectorAll("select"),
 );
-const colors = ["#008579", "#c95724"];
+const cor = (nome: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
 const format = (value: number) =>
   value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 function plot(
@@ -27,8 +28,8 @@ function plot(
   const x = (year: number) =>
     start === end ? w / 2 : 54 + ((year - start) / (end - start)) * (w - 75);
   const y = (value: number) => 12 + ((max - value) / (max - min)) * (h - 44);
-  ctx.font = "12px system-ui";
-  ctx.fillStyle = "#526e79";
+  ctx.font = "13px 'IBM Plex Sans Condensed', sans-serif";
+  ctx.fillStyle = cor("--meia");
   ctx.textAlign = "right";
   for (let i = 0; i <= 4; i++) {
     const value = min + ((max - min) * i) / 4;
@@ -43,7 +44,7 @@ function plot(
   for (let year = start; year <= end; year += step)
     ctx.fillText(String(year), x(year), h - 6);
   groups.forEach((points, i) => {
-    ctx.strokeStyle = ctx.fillStyle = colors[i];
+    ctx.strokeStyle = ctx.fillStyle = cor(i ? "--fogo" : "--agua");
     ctx.lineWidth = 2.5;
     let previous: Point | undefined;
     for (const point of points) {
@@ -85,16 +86,16 @@ function init(data: Series) {
     countries.forEach((key, i) => {
       const label = document.createElement("b");
       label.textContent = key + (groups[i].length ? "" : " (sem dados)");
-      label.style.borderColor = colors[i];
+      label.style.borderColor = i ? "var(--fogo)" : "var(--agua)";
       legend.append(label);
     });
-    document.querySelector("p")!.textContent =
+    document.getElementById("erro")!.textContent =
       start > end ? "O ano inicial deve ser anterior ou igual ao final." : "";
     document
       .querySelectorAll("canvas")
       .forEach((canvas, i) => plot(canvas, groups, i + 1, start, end));
-    const head = document.querySelector("thead")!,
-      body = document.querySelector("tbody")!;
+    const head = document.querySelector<HTMLTableSectionElement>("#anos thead")!,
+      body = document.querySelector<HTMLTableSectionElement>("#anos tbody")!;
     head.replaceChildren();
     body.replaceChildren();
     const heading = head.insertRow();
@@ -120,6 +121,8 @@ function init(data: Series) {
   form.onchange = render;
   form.onreset = () => requestAnimationFrame(render);
   window.addEventListener("resize", render);
+  window.addEventListener("tema", render);
+  document.fonts.ready.then(render);
   render();
 }
 fetch("dados.json")
@@ -127,6 +130,6 @@ fetch("dados.json")
   .then(init)
   .catch(
     () =>
-      (document.querySelector("p")!.textContent =
+      (document.getElementById("erro")!.textContent =
         "Erro ao carregar as séries."),
   );

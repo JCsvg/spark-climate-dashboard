@@ -1,8 +1,10 @@
 # Clima e carbono
 
+[**Ver o cluster responder uma pergunta**](https://jcsvg.github.io/spark-climate-dashboard/)
+
 Projeto de Sistemas Distribuídos da UEL. O painel compara temperatura e emissões de CO₂ entre dois países. A análise reúne 6.383 observações de 150 países entre 1970 e 2012.
 
-![Séries históricas de temperatura e emissões de CO₂](imagens/readme/spark-clima-painel.webp)
+[![A pergunta 6 respondida pelo cluster com 3 workers](imagens/readme/spark-clima-painel.webp)](https://jcsvg.github.io/spark-climate-dashboard/)
 
 <details>
 <summary>Comparar Brasil e Canadá de 1990 a 2012</summary>
@@ -24,6 +26,10 @@ Projeto de Sistemas Distribuídos da UEL. O painel compara temperatura e emissõ
 ## Abrir o painel
 
 Com Node.js 22 e Python 3, execute `npm ci` e `npm start`. Abra [localhost:8080](http://localhost:8080). Os dados agregados estão em [web/dados.json](web/dados.json).
+
+## A execução no cluster
+
+O topo do painel reproduz a pergunta 6 rodando com 1 a 4 workers de 1 núcleo, em contêineres na mesma máquina. Cada bloco é uma tarefa lida do log de eventos do Spark, gravada em [web/cluster.json](web/cluster.json). O navegador só reproduz essa gravação. Para medir de novo, coloque os dois CSVs em `src/data/` e rode `src/medir_cluster.sh`.
 
 ## Como interpretar os gráficos
 
