@@ -3,12 +3,14 @@
 # Requer Docker e os dois CSVs em src/data/.
 # As rodadas se alternam (1, 2, 3, 4 workers, e de novo) para que uma oscilação
 # da máquina não caia sobre uma única quantidade de workers. Para medir em
-# partes, repita com RODADAS=1, RODADAS=2... e o mesmo SAIDA.
+# partes, repita com RODADAS=1, RODADAS=2... e o mesmo SAIDA. WORKERS escolhe
+# as quantidades da parte; o web/cluster.json só é gravado quando há as quatro.
 set -euo pipefail
 RAIZ=$(cd "$(dirname "$0")/.." && pwd)
 IMG=jc-spark-medir
 REDE=jc-medir
 RODADAS=${RODADAS:-"1 2 3"}
+WORKERS=${WORKERS:-"1 2 3 4"}
 if [[ -n ${SAIDA:-} ]]; then
   mkdir -p "$SAIDA"
   TEMPORARIO=
@@ -32,7 +34,7 @@ docker run -d --name jc-medir-master "${MONTAR[@]}" "$IMG" \
   bash -c "$(classe master.Master) --host jc-medir-master" >/dev/null
 
 for r in $RODADAS; do
-  for w in 1 2 3 4; do
+  for w in $WORKERS; do
     docker ps -aq --filter "name=^jc-medir-worker" | xargs -r docker rm -f >/dev/null
     for i in $(seq "$w"); do
       docker run -d --name "jc-medir-worker$i" --cpus 1 -e SPARK_WORKER_CORES=1 -e SPARK_WORKER_MEMORY=1g \
@@ -55,6 +57,8 @@ info = dict(l.rstrip("\n").split("\t", 1) for l in open("/proc/cpuinfo") if "\t"
 info = {chave: valor.split(":", 1)[1].strip() for chave, valor in info.items()}
 maquina = {"cpu": info["model name"], "fisicos": int(info["cpu cores"]), "logicos": os.cpu_count()}
 dados = {"medido": str(datetime.date.today()), "maquina": maquina, "rodadas": {}}
+if not all(list(saida.glob(f"{w}-*.json")) for w in range(1, 5)):
+    sys.exit(print("parte medida em", saida))
 for w in range(1, 5):
     rodadas = sorted((json.loads(f.read_text()) for f in saida.glob(f"{w}-*.json")), key=lambda r: r["total"])
     mediana = rodadas[len(rodadas) // 2]

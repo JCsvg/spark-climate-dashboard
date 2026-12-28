@@ -29,7 +29,11 @@ Com Node.js 22 e Python 3, execute `npm ci` e `npm start`. Abra [localhost:8080]
 
 ## A execução no cluster
 
-O topo do painel reproduz a pergunta 6 rodando com 1 a 4 workers de 1 núcleo, em contêineres na mesma máquina. Cada bloco é uma tarefa lida do log de eventos do Spark, gravada em [web/cluster.json](web/cluster.json). O navegador só reproduz essa gravação. Para medir de novo, coloque os dois CSVs em `src/data/` e rode `src/medir_cluster.sh`.
+O topo do painel reproduz a pergunta 6 rodando com 1 a 4 workers de 1 núcleo, em contêineres na mesma máquina. Cada bloco é uma tarefa lida do log de eventos do Spark, gravada em [web/cluster.json](web/cluster.json). O navegador só reproduz essa gravação.
+
+Na medição de 27/12/2026, num i7-7500U (2 núcleos físicos, 4 threads), a mediana de 3 execuções foi 33,3 s com 1 worker, 28,4 s com 2, 29,0 s com 3 e 38,8 s com 4. Com 3 e 4 workers o tempo não caiu abaixo do medido com 2; a causa não foi isolada.
+
+Para medir de novo, coloque os dois CSVs em `src/data/` e rode `src/medir_cluster.sh`.
 
 ## Como interpretar os gráficos
 

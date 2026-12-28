@@ -33,6 +33,12 @@ function init(d: Dados) {
     const tarefas = d.rodadas[n].etapas[0];
     return segundos(tarefas.reduce((soma, t) => soma + t[3] - t[2], 0) / tarefas.length);
   };
+  const total = (n: number) => d.rodadas[n].total;
+  const semGanho =
+    d.maquina.fisicos === 2 && total(3) >= total(2) && total(4) >= total(2)
+      ? "Com 3 e 4 workers o tempo não caiu abaixo do medido com 2. Uma explicação provável é que o computador só tem 2 núcleos físicos, " +
+        "divididos a partir do terceiro worker, mas a medição não separa esse efeito de outros. "
+      : "";
   $("nota").textContent =
     `O botão reproduz uma execução gravada, nada roda no seu navegador. Cada bloco é uma tarefa que o Spark executou em ${d.medido.split("-").reverse().join("/")}, ` +
     `no worker e na ordem registrados no log de eventos. Os workers eram contêineres de 1 núcleo no mesmo computador ` +
@@ -41,7 +47,7 @@ function init(d: Dados) {
     Object.entries(d.rodadas)
       .map(([n, r]) => `${nome(+n)}, ${segundos(r.total)}`)
       .join("; ") +
-    `. Uma tarefa de leitura levou em média ${leitura(1)} com 1 worker e ${leitura(4)} com 4. ` +
+    `. ${semGanho}Uma tarefa de leitura levou em média ${leitura(1)} com 1 worker e ${leitura(4)} com 4. ` +
     `A animação roda ${virgula(escala)} vezes mais rápido que a execução.`;
 
   function desenha() {
